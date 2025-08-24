@@ -1,58 +1,51 @@
-# 🏖️ ALX Travel App 0x00
+🌍 ALX Travel Service – 0x00
 
-This project is a backend service for managing travel listings, bookings, and reviews.  
-It was created as part of the ALX backend learning tasks.  
-Key additions include:
-- Defined database models (`Listing`, `Booking`, `Review`)
-- Implemented serializers for API data representation
-- Management command to seed the database with sample data
+A backend system designed for managing travel properties, guest bookings, and reviews.
+Built as part of the ALX Backend specialization, this project demonstrates database modeling, API serialization, and data seeding.
 
----
+🚀 Core Highlights
 
-## ✨ Features
+🔹 Property Listings
 
-✅ **Listings Management**
-- Create and store travel property listings with details like location, price, and description.
+Add and manage travel destinations with details such as title, location, price, and description.
 
-✅ **Bookings**
-- Guests can create bookings for listings with check-in/check-out dates and status tracking.
+🔹 Bookings
 
-✅ **Reviews**
-- Guests can review completed bookings and leave ratings.
+Guests can place reservations, track status, and define check-in/check-out periods.
 
-✅ **Seed Command**
-- A management command to populate the database with sample data for quick testing.
+🔹 Reviews
 
----
+After a booking is completed, guests may leave feedback and rate their stay.
 
-## 📂 **Project Structure**
+🔹 Database Seeder
 
+Includes a Django management command for generating sample users, listings, and bookings for testing.
 
----
+🏗️ Architecture Overview
+Data Models
 
-## ⚙️ **Models**
+Listing
 
-- **Listing**
-  - `host` (FK to User)
-  - `title`, `description`, `location`
-  - `price_per_night`
-  - Timestamps
+Linked to a host (user)
 
-- **Booking**
-  - `listing` (FK to Listing)
-  - `guest` (FK to User)
-  - `check_in`, `check_out`, `status`
+Fields: title, description, location, price_per_night, timestamps
 
-- **Review**
-  - `booking` (OneToOne FK to Booking)
-  - `reviewer` (FK to User)
-  - `rating`, `comment`
+Booking
 
----
+Connected to a specific listing & guest
 
-## 📦 **Serializers**
+Fields: check_in, check_out, status
 
-- `ListingSerializer`: exposes listing fields
-- `BookingSerializer`: exposes booking fields
+Review
 
----
+One-to-one with a booking
+
+Fields: rating, comment, reviewer
+
+🔌 Serializers
+
+ListingSerializer → Exposes all listing attributes
+
+BookingSerializer → Handles booking details and status
+
+ReviewSerializer → Publishes review data
